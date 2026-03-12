@@ -1,0 +1,31 @@
+[component]
+name = "PDM MEMS Microphone"
+type = "sensor"
+description = "XIAO ESP32-S3 PDM microphone input with peak level meter via I2S interface"
+
+[pins]
+PDM_CLK = 42
+PDM_DATA = 41
+
+[objects]
+I2S = "I2SClass"
+
+[setup_functions]
+serial_init = "Serial.begin(115200)"
+pdm_pins_set = "I2S.setPinsPdmRx(42, 41)"
+i2s_begin = "I2S.begin(I2S_MODE_PDM_RX, 16000, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_MONO)"
+
+[loop_functions]
+sample_read = "I2S.read()"
+peak_detect = "track abs(sample) maximum over SAMPLE_COUNT samples"
+level_scale = "map(peak, 0, 20000, 0, 40)"
+level_clamp = "constrain(level, 0, 40)"
+serial_print_peak = "Serial.print(peak)"
+serial_print_bar = "Serial.print('|') repeated level times"
+
+[patterns]
+sample_rate = 16000
+bit_width = 16
+sample_count = 256
+peak_input_max = 20000
+bar_max = 40

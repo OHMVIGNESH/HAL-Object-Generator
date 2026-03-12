@@ -1,0 +1,52 @@
+[component]
+name = "GPS Navigation & Location Module"
+type = "communication"
+description = "NEO-6M GPS module with TinyGPSPlus parsing and SSD1306 OLED display showing location, time, and satellite stats on XIAO ESP32-S3"
+
+[libraries]
+Wire = "built-in"
+Adafruit_GFX = "^1.11.9"
+Adafruit_SSD1306 = "^2.5.7"
+TinyGPSPlus = "^1.0.3"
+
+[pins]
+SDA_PIN = 5
+SCL_PIN = 6
+GPS_RX_PIN = 7
+GPS_TX_PIN = 8
+OLED_RESET = -1
+SCREEN_ADDRESS = "0x3C"
+
+[objects]
+display = "Adafruit_SSD1306"
+gps = "TinyGPSPlus"
+
+[setup_functions]
+serial_init = "Serial.begin(115200)"
+i2c_init = "Wire.begin(SDA_PIN, SCL_PIN)"
+oled_init = "display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)"
+oled_rotation = "display.setRotation(0)"
+oled_clear = "display.clearDisplay()"
+oled_text_color = "display.setTextColor(SSD1306_WHITE)"
+oled_splash = "display.display()"
+gps_serial_init = "Serial1.begin(9600, SERIAL_8N1, D7, D6)"
+
+[loop_functions]
+gps_data_read = "getGPSData()"
+gps_encode = "gps.encode(c)"
+gps_variables_update = "updateGPSVariables()"
+display_mode_cycle = "displayMode = (displayMode + 1) % 3"
+display_update = "updateDisplay()"
+display_location = "displayLocationInfo()"
+display_time = "displayTimeInfo()"
+display_stats = "displayStatsInfo()"
+
+[patterns]
+screen_width = 128
+screen_height = 64
+gps_baud_rate = 9600
+serial_baud_rate = 115200
+display_switch_interval = 3000
+max_wait_time = 1000
+display_modes = 3
+startup_delay_ms = 1000

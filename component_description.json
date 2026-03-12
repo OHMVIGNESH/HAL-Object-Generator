@@ -1,0 +1,595 @@
+{
+  "version": "v1.0.2",
+  "components": [
+    {
+      "name": "UltrasonicDistance",
+      "category": "sensors",
+      "basename": "ultrasonicdistance",
+      "description": "ESP32-S3 HC-SR04 Ultrasonic Distance Sensor",
+      "methods": [
+        "getRawValue",
+        "getDistanceCm",
+        "getDistanceInches",
+        "isWithinRange",
+        "getBarGraph",
+        "measureEcho",
+        "calculateDistance"
+      ]
+    },
+    {
+      "name": "TouchSensor",
+      "category": "sensors",
+      "basename": "touchsensor",
+      "description": "ESP32-S3 Capacitive Touch Sensor",
+      "methods": [
+        "getRawValue",
+        "isTouched",
+        "setThreshold",
+        "getThreshold"
+      ]
+    },
+    {
+      "name": "SoilMoisture",
+      "category": "sensors",
+      "basename": "soilmoisture",
+      "description": "ESP32-S3 Soil Moisture Sensor (Analog Capacitive)",
+      "methods": [
+        "getRawValue",
+        "getMoisturePercent",
+        "getStatus",
+        "printBarGraph",
+        "setCalibration"
+      ]
+    },
+    {
+      "name": "SmokeGasSensor",
+      "category": "sensors",
+      "basename": "smokegassensor",
+      "description": "ESP32-S3 Smoke/Gas Sensor (Analog MQ Series)",
+      "methods": [
+        "getRawValue",
+        "getAirQuality",
+        "getAirQualityString",
+        "isDanger",
+        "isClean"
+      ]
+    },
+    {
+      "name": "RotaryEncoder",
+      "category": "sensors",
+      "basename": "rotaryencoder",
+      "description": "ESP32-S3 Rotary Encoder with Interrupt and Button",
+      "methods": [
+        "getRawValue",
+        "getPosition",
+        "getDirection",
+        "isButtonPressed",
+        "buttonJustPressed",
+        "setPosition"
+      ]
+    },
+    {
+      "name": "Joystick",
+      "category": "sensors",
+      "basename": "joystick",
+      "description": "ESP32-S3 Analog Joystick with Button on MCP23017",
+      "methods": [
+        "getRawValue",
+        "getType",
+        "getXRaw",
+        "getYRaw",
+        "getXPercent",
+        "getYPercent",
+        "isButtonPressed",
+        "getDirection",
+        "isCentered",
+        "readAxes",
+        "detectDirection",
+        "mapToPercent"
+      ]
+    },
+    {
+      "name": "LightDependentResistor",
+      "category": "sensors",
+      "basename": "lightdependentresistor",
+      "description": "ESP32-S3 LDR Light Sensor",
+      "methods": [
+        "getRawValue",
+        "getPercentage",
+        "getLightCondition",
+        "isDark",
+        "isDim",
+        "isBright",
+        "getBarGraph"
+      ]
+    },
+    {
+      "name": "PushButton",
+      "category": "sensors",
+      "basename": "pushbutton",
+      "description": "ESP32-S3 Push Button with MCP23017 GPIO Expander",
+      "methods": [
+        "getRawValue",
+        "getType",
+        "isPressed",
+        "getPressCount",
+        "resetPressCount"
+      ]
+    },
+    {
+      "name": "RealTimeClock",
+      "category": "sensors",
+      "basename": "realtimeclock",
+      "description": "ESP32-S3 DS3231 Real-Time Clock Module",
+      "methods": [
+        "getRawValue",
+        "getYear",
+        "getMonth",
+        "getDay",
+        "getHour",
+        "getMinute",
+        "getSecond",
+        "adjustTime",
+        "printDateTime",
+        "adjustTime"
+      ]
+    },
+    {
+      "name": "HeartRateSensor",
+      "category": "sensors",
+      "basename": "heartratesensor",
+      "description": "ESP32-S3 MAX30102 Heart Rate and SpO2 Sensor",
+      "methods": [
+        "getRawValue",
+        "getType",
+        "getBeatsPerMinute",
+        "getBeatAverage",
+        "getIRValue",
+        "isFingerDetected",
+        "checkForBeat",
+        "calculateHeartRate"
+      ]
+    },
+    {
+      "name": "Dht11TemperatureHumidity",
+      "category": "sensors",
+      "basename": "dht11temperaturehumidity",
+      "description": "ESP32-S3 DHT11 Temperature and Humidity Sensor",
+      "methods": [
+        "getRawValue",
+        "getType",
+        "getTemperature",
+        "getHumidity",
+        "isDataValid"
+      ]
+    },
+    {
+      "name": "HallEffectSensor",
+      "category": "sensors",
+      "basename": "halleffectsensor",
+      "description": "ESP32-S3 Hall Effect Magnetic Sensor via MCP23017",
+      "methods": [
+        "getRawValue",
+        "getGPIOA",
+        "getGPIOB",
+        "isMagnetDetected",
+        "detectChanges",
+        "printPinChange"
+      ]
+    },
+    {
+      "name": "ImuAccelGyro",
+      "category": "sensors",
+      "basename": "imuaccelgyro",
+      "description": "ESP32-S3 MPU6050 IMU Accelerometer and Gyroscope",
+      "methods": [
+        "getRawValue",
+        "getAccelX",
+        "getAccelY",
+        "getAccelZ",
+        "getGyroX",
+        "getGyroY",
+        "getGyroZ",
+        "printData"
+      ]
+    },
+    {
+      "name": "ServoMotor",
+      "category": "actuators",
+      "basename": "servomotor",
+      "description": "ESP32-S3 Servo Motor Controller",
+      "methods": [
+        "turnOn",
+        "turnOff",
+        "getType",
+        "setAngle",
+        "moveToCenter",
+        "moveToMin",
+        "moveToMax",
+        "sweep",
+        "getCurrentAngle"
+      ]
+    },
+    {
+      "name": "DCMotor",
+      "category": "actuators",
+      "basename": "motor",
+      "description": "Electric motors that make things move, spin, or drive around",
+      "methods": [
+        "setSpeed",
+        "stop"
+      ]
+    },
+    {
+      "name": "OLEDDisplay",
+      "category": "actuators",
+      "basename": "oleddisplay",
+      "description": "ESP32-S3 OLED Display For Text",
+      "methods": [
+        "turnOn",
+        "turnOff",
+        "getType",
+        "displayText",
+        "clearDisplay",
+        "setTextSize",
+        "setTextColor",
+        "setCursor",
+        "refresh"
+      ]
+    },
+    {
+      "name": "NeopixelLed",
+      "category": "actuators",
+      "basename": "neopixelled",
+      "description": "ESP32-S3 NeoPixel RGB LED Strip Controller",
+      "methods": [
+        "turnOn",
+        "turnOff",
+        "fillColor",
+        "setPixel",
+        "chase",
+        "clear",
+        "show",
+        "setRed",
+        "setGreen",
+        "setBlue",
+        "setWhite"
+      ]
+    },
+    {
+      "name": "RelaySwitch",
+      "category": "actuators",
+      "basename": "relayswitch",
+      "description": "ESP32-S3 Relay Control via MCP23017",
+      "methods": [
+        "turnOn",
+        "turnOff",
+        "toggle",
+        "blink",
+        "getState"
+      ]
+    },
+    {
+      "name": "Buzzer",
+      "category": "actuators",
+      "basename": "buzzer",
+      "description": "ESP32-S3 Buzzer Control via MCP23017",
+      "methods": [
+        "turnOn",
+        "turnOff",
+        "getType",
+        "beep",
+        "alarm",
+        "isOn"
+      ]
+    },
+    {
+      "name": "InfraredTransceiver",
+      "category": "communication",
+      "basename": "infraredtransceiver",
+      "description": "ESP32-S3 IR Transmitter and Receiver with Transistor Driver",
+      "methods": [
+        "getType",
+        "sendIRPulse",
+        "sendIRBurst",
+        "sendCarrierSignal",
+        "getReceiverState",
+        "detectPulse",
+        "loopbackTest",
+        "setCarrierFrequency",
+        "generateCarrierPulse",
+        "calculatePulseDuration",
+        "getTxPin",
+        "getRxPin"
+      ]
+    },
+    {
+      "name": "ModbusTemperature",
+      "category": "communication",
+      "basename": "modbustemperature",
+      "description": "ESP32-S3 Modbus Temperature Sensor using RS485",
+      "methods": [
+        "getType",
+        "readTemperature",
+        "getTemperature",
+        "isReadSuccess",
+        "preTransmission",
+        "postTransmission"
+      ]
+    },
+    {
+      "name": "RfidReader",
+      "category": "communication",
+      "basename": "rfidreader",
+      "description": "ESP32-S3 RFID/NFC Reader using PN532 Module (I2C Mode)",
+      "methods": [
+        "scanI2C",
+        "readCard",
+        "updateUIDHex",
+        "updateUIDDecimal",
+        "isCardPresent",
+        "getCardUIDHex",
+        "getCardUIDDecimal",
+        "getUIDLength",
+        "getCardType",
+        "getUID"
+      ]
+    },
+    {
+      "name": "SdCardStorage",
+      "category": "communication",
+      "basename": "sdcardstorage",
+      "description": "ESP32-S3 SD Card Reader/Writer (SPI Mode)",
+      "methods": [
+        "getType",
+        "printCardInfo",
+        "listFiles",
+        "writeFile",
+        "appendFile",
+        "readFile",
+        "deleteFile",
+        "fileExists",
+        "writeTestFile",
+        "readTestFile",
+        "deleteTestFile",
+        "getCardType",
+        "getUsedBytes",
+        "getTotalBytes",
+        "getCardSize"
+      ]
+    },
+    {
+      "name": "BLEClientNode",
+      "category": "communication",
+      "basename": "ble_client",
+      "description": "Connects to BLE servers and interacts with their services and characteristics.",
+      "methods": [
+        "getCharacteristic",
+        "getCount",
+        "getDevice",
+        "getDeviceAddress",
+        "getDeviceName",
+        "getRemoteCharacteristic",
+        "getRemoteService",
+        "getScan",
+        "getScanResults",
+        "getService",
+        "getServices",
+        "getTargetDeviceAddress",
+        "getTargetDeviceName",
+        "isConnected",
+        "isconnect",
+        "isconnected",
+        "isconnectedCallback",
+        "isedDeviceCallbacks",
+        "isterForNotify",
+        "istic",
+        "setActiveScan",
+        "setAdvertisedDeviceCallbacks",
+        "setAutoReconnect",
+        "setClientCallbacks",
+        "setInterval",
+        "setReconnectInterval",
+        "setScanDuration",
+        "setTargetDeviceAddress",
+        "setTargetDeviceName",
+        "setWindow"
+      ]
+    },
+    {
+      "name": "BLEServerNode",
+      "category": "communication",
+      "basename": "ble_server",
+      "description": "Provides BLE GATT Server functionality for ESP32.",
+      "methods": [
+        "getAddress",
+        "getAdvertising",
+        "getCharacteristicValue",
+        "getConnectedClientCount",
+        "getDeviceName",
+        "getMAC",
+        "getValue",
+        "isConnected",
+        "isconnect",
+        "isconnectAllClients",
+        "isconnected",
+        "isconnectedCallback",
+        "ising",
+        "istic",
+        "isticRead",
+        "isticToService",
+        "isticWrite",
+        "setCallbacks",
+        "setCharacteristicValue",
+        "setEncryptionLevel",
+        "setMTU",
+        "setMaxPreferred",
+        "setMinPreferred",
+        "setScanResponse",
+        "setSecurityCallbacks",
+        "setValue"
+      ]
+    },
+    {
+      "name": "HTTPClientNode",
+      "category": "communication",
+      "basename": "http_client",
+      "description": "Handles HTTP GET/POST/PUT/DELETE requests to web servers and APIs.",
+      "methods": [
+        "getJSON",
+        "getString",
+        "isConnected",
+        "isconnect",
+        "setBasicAuth",
+        "setBearerToken",
+        "setContentType",
+        "setTimeout",
+        "setUserAgent"
+      ]
+    },
+    {
+      "name": "HTTPServerNode",
+      "category": "communication",
+      "basename": "http_server",
+      "description": "Serves HTTP requests with route-based handling.",
+      "methods": [
+        "getLocalIP",
+        "getServer",
+        "isConnected",
+        "isconnect"
+      ]
+    },
+    {
+      "name": "MQTTClientNode",
+      "category": "communication",
+      "basename": "mqtt_client",
+      "description": "Provides MQTT publish/subscribe functionality for ESP32.",
+      "methods": [
+        "getBrokerAddress",
+        "getClientId",
+        "getEfuseMac",
+        "getPublishCount",
+        "getReceiveCount",
+        "getState",
+        "getSubscribedTopics",
+        "getSubscriptionCount",
+        "isConnected",
+        "isconnect",
+        "isconnectCallback",
+        "ish",
+        "ishCount",
+        "ishTime",
+        "setAutoReconnect",
+        "setBufferSize",
+        "setCallback",
+        "setClientId",
+        "setCredentials",
+        "setMaxReconnectAttempts",
+        "setReconnectInterval",
+        "setServer",
+        "setWill"
+      ]
+    },
+    {
+      "name": "WebSocketClientNode",
+      "category": "communication",
+      "basename": "ws_client",
+      "description": "Connects to WebSocket servers for real-time bidirectional communication.",
+      "methods": [
+        "isConnected",
+        "isconnect",
+        "isconnected",
+        "isconnectedCallback",
+        "setAuthorization",
+        "setExtraHeaders",
+        "setReconnectInterval"
+      ]
+    },
+    {
+      "name": "WebSocketServerNode",
+      "category": "communication",
+      "basename": "ws_server",
+      "description": "Serves WebSocket connections for real-time bidirectional communication.",
+      "methods": [
+        "getClientCount",
+        "getClients",
+        "getLocalIP",
+        "isClientConnected",
+        "isConnected",
+        "isconnect",
+        "isconnectClient",
+        "isconnected",
+        "isconnectedCallback"
+      ]
+    },
+    {
+      "name": "WiFiConnection",
+      "category": "communication",
+      "basename": "wifi",
+      "description": "Manages WiFi connection with auto-reconnect and status monitoring.",
+      "methods": [
+        "getLocalIP",
+        "getMACAddress",
+        "getQuality",
+        "getSSID",
+        "getSignalStrength",
+        "isConnected",
+        "isconnect",
+        "isconnected",
+        "isconnectedCallback",
+        "setMaxRetries",
+        "setReconnectInterval",
+        "setStaticIP",
+        "setup"
+      ]
+    },
+    {
+      "name": "Contactless IR Temperature Sensor",
+      "category": "sensors",
+      "basename": "contactless ir temperature sensor",
+      "description": "MLX90614 non-contact infrared temperature sensor reading ambient and object temperatures via I2C",
+      "methods": [
+        "getRawValue",
+        "getType",
+        "readAmbientTempC",
+        "readObjectTempC",
+        "readAmbientTempF",
+        "readObjectTempF",
+        "readEmissivity"
+      ]
+    },
+    {
+      "name": "Pulse Oximeter & Heart Rate Monitor",
+      "category": "sensors",
+      "basename": "pulse oximeter & heart rate monitor",
+      "description": "ESP32-S3 based MAX30102 pulse oximeter measuring SpO2 and heart rate via I2C",
+      "methods": [
+        "getRawValue",
+        "getType",
+        "isFingerDetected",
+        "getHeartRate",
+        "getSpO2",
+        "isHeartRateValid",
+        "isSpO2Valid",
+        "getIRValue",
+        "calibrate",
+        "fillBuffers",
+        "calculateMetrics",
+        "printResults"
+      ]
+    },
+    {
+      "name": "PDM MEMS Microphone",
+      "category": "sensors",
+      "basename": "pdm mems microphone",
+      "description": "XIAO ESP32-S3 PDM microphone input with peak level meter via I2S interface",
+      "methods": [
+        "getRawValue",
+        "getType",
+        "getPeakLevel",
+        "getScaledLevel",
+        "printLevelBar"
+      ]
+    }
+  ]
+}

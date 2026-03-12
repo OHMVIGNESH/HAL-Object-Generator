@@ -1,0 +1,52 @@
+[component]
+name = "I2S Audio Speaker Amplifier"
+type = "audio"
+description = "ESP32 sine-wave tone generator driving a MAX98357A I2S speaker amplifier with serial frequency and volume control"
+
+[libraries]
+"driver/i2s.h" = "built-in"
+
+[pins]
+I2S_LRC_PIN = "D0"
+I2S_BCLK_PIN = "D1"
+I2S_DOUT_PIN = "D2"
+
+[objects]
+empty = true
+
+[setup_functions]
+serial_init = "Serial.begin(115200)"
+delay_init = "delay(1000)"
+i2s_speaker_init = "initI2SSpeaker()"
+i2s_driver_install = "i2s_driver_install(I2S_PORT, &i2s_config, 0, NULL)"
+i2s_set_pin = "i2s_set_pin(I2S_PORT, &pin_config)"
+
+[loop_functions]
+play_tone = "playTone()"
+serial_available = "Serial.available()"
+serial_read = "Serial.read()"
+set_frequency = "currentFrequency = Serial.parseInt() when cmd == 'f'"
+set_volume = "currentVolume = Serial.parseInt() when cmd == 'v'"
+preset_c4 = "currentFrequency = 261 when cmd == '1'"
+preset_e4 = "currentFrequency = 329 when cmd == '2'"
+preset_g4 = "currentFrequency = 392 when cmd == '3'"
+preset_c5 = "currentFrequency = 523 when cmd == '4'"
+preset_a5 = "currentFrequency = 880 when cmd == '5'"
+print_help = "printHelp() when cmd == 'h'"
+i2s_write = "i2s_write(I2S_PORT, samples, sizeof(samples), &bytes_written, 10)"
+
+[patterns]
+sample_rate = 16000
+i2s_port = 0
+dma_buf_count = 8
+dma_buf_len = 64
+bits_per_sample = 16
+sine_table_size = 256
+tone_buffer_frames = 128
+i2s_write_timeout_ms = 10
+default_frequency_hz = 440
+default_volume_percent = 80
+min_frequency_hz = 1
+max_frequency_hz = 19999
+min_volume_percent = 0
+max_volume_percent = 100

@@ -1,0 +1,30 @@
+[component]
+name = "Contactless IR Temperature Sensor"
+type = "sensor"
+description = "MLX90614 non-contact infrared temperature sensor reading ambient and object temperatures via I2C"
+
+[pins]
+PIN_SDA = 5
+PIN_SCL = 6
+MLX90614_ADDR = "0x5A"
+
+[objects]
+mlx = "Adafruit_MLX90614"
+
+[setup_functions]
+serial_init = "Serial.begin(9600)"
+serial_wait = "while (!Serial)"
+mlx_init = "mlx.begin()"
+read_emissivity = "mlx.readEmissivity()"
+
+[loop_functions]
+read_ambient_temp_c = "mlx.readAmbientTempC()"
+read_object_temp_c = "mlx.readObjectTempC()"
+read_ambient_temp_f = "mlx.readAmbientTempF()"
+read_object_temp_f = "mlx.readObjectTempF()"
+serial_print_results = "Serial.print() ambient and object temps in C and F"
+loop_delay = "delay(500)"
+
+[patterns]
+sample_interval_ms = 500
+serial_baud_rate = 9600

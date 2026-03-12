@@ -1,0 +1,42 @@
+[component]
+name = "Pulse Oximeter & Heart Rate Monitor"
+type = "sensor"
+description = "ESP32-S3 based MAX30102 pulse oximeter measuring SpO2 and heart rate via I2C"
+
+[pins]
+SDA_PIN = 5
+SCL_PIN = 6
+MAX30102_ADDR = "0x57"
+
+[objects]
+particleSensor = "MAX30105"
+
+[setup_functions]
+serial_init = "Serial.begin(115200)"
+i2c_init = "Wire.begin(SDA_PIN, SCL_PIN)"
+sensor_init = "particleSensor.begin(Wire, I2C_SPEED_FAST)"
+sensor_setup = "particleSensor.setup(ledBrightness, sampleAverage, ledMode, sampleRate, pulseWidth, adcRange)"
+
+[loop_functions]
+get_ir = "particleSensor.getIR()"
+finger_detection = "irValue < 50000 check for finger presence"
+buffer_fill = "particleSensor.getRed() and getIR() into redBuffer/irBuffer"
+sensor_check = "particleSensor.available() / particleSensor.check()"
+next_sample = "particleSensor.nextSample()"
+calculate_spo2_hr = "maxim_heart_rate_and_oxygen_saturation(irBuffer, BUFFER_LENGTH, redBuffer, &spo2, &validSPO2, &heartRate, &validHeartRate)"
+serial_print_results = "Serial.print heartRate BPM and spo2 % with validity check"
+
+[patterns]
+buffer_length = 100
+max_brightness = 255
+led_brightness = 60
+sample_average = 4
+led_mode = 2
+sample_rate = 100
+pulse_width = 411
+adc_range = 4096
+finger_detect_threshold = 50000
+no_finger_delay = 1000
+post_calculation_delay = 1000
+startup_delay = 1000
+progress_print_interval = 25
